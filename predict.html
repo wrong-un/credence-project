@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Prediction - Credence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">Credence</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="predict.html">New Prediction</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Prediction Form -->
+    <div class="predict-container">
+        <h1>Check Loan Eligibility</h1>
+        
+        <form id="predictionForm">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Monthly Income (Rs.)</label>
+                    <input type="number" id="income" placeholder="e.g., 50000" required>
+                </div>
+                <div class="form-group">
+                    <label>Coapplicant Income (Rs.)</label>
+                    <input type="number" id="coapplicantIncome" placeholder="e.g., 25000" value="0">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Loan Amount (Rs.)</label>
+                    <input type="number" id="loanAmount" placeholder="e.g., 500000" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Education</label>
+                    <select id="education">
+                        <option value="Graduate">Graduate</option>
+                        <option value="Not Graduate">Not Graduate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Employment</label>
+                    <select id="employment">
+                        <option value="No">Employed</option>
+                        <option value="Yes">Self Employed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Married</label>
+                    <select id="married">
+                        <option value="No">Unmarried</option>
+                        <option value="Yes">Married</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Credit History</label>
+                    <select id="creditHistory">
+                        <option value="1">Good (Always paid on time)</option>
+                        <option value="0">Poor (Missed payments)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Dependents</label>
+                    <select id="dependents">
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3+</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="predictBtn">Check Eligibility</button>
+        </form>
+
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing with Logistic Regression...</p>
+        </div>
+
+        <!-- Result Display -->
+        <div id="result" class="result-box" style="display: none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

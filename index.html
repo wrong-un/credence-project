@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credence - Loan Prediction System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- ONLY NEW DESIGN ADDITIONS -->
+    <style>
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        /* Attractive Navbar Buttons */
+        .nav-links a {
+            margin-left: 15px;
+            padding: 8px 18px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white !important;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        /* ===== Attractive Login Modal Styles ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+            padding: 2.5rem;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 420px;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(102, 126, 234, 0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 32px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .modal-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #444;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 2px solid #e1e1e1;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.9);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.1), inset 0 2px 5px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+            background: white;
+        }
+
+        .modal-content .btn-primary {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+            margin-top: 0.5rem;
+        }
+
+        .modal-content .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(102,126,234,0.4);
+        }
+
+        .modal-content .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .modal-content .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .modal-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .modal-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ===== End Attractive Modal Styles ===== */
+
+        /* Keep your existing other styles (features, stats, etc.) as they are in style.css */
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            Credence
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#" onclick="showLogin()">Login</a>
+            <a href="#" onclick="showRegister()">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Moving Images -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Smart Loan Prediction System</h1>
+            <p>Check your loan eligibility instantly using our AI-powered system with <strong>90% accuracy</strong>!</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="showRegister()">Get Started</button>
+                <button class="btn btn-secondary" onclick="showLogin()">Login</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="slider">
+                <div class="slide active">
+                    <img src="images/loann1.JPG" alt="Loan Image 1">
+                </div>
+                <div class="slide">
+                    <img src="images/Loann2.jpg" alt="Loan Image 2">
+                </div>
+                <div class="slide">
+                    <img src="images/Loann3.jpg" alt="Loan Image 3">
+                </div>
+                <div class="slide">
+                    <img src="images/Loann4.jpg" alt="Loan Image 4">
+                </div>
+                <div class="slide">
+                    <img src="images/Loann5.jpg" alt="Loan Image 5">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features">
+        <h2>Why Choose Credence?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Results</h3>
+                <p>Get loan eligibility results in seconds</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>90% Accuracy</h3>
+                <p>Powered by Logistic Regression algorithm</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure</h3>
+                <p>Your data is encrypted and safe</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Detailed Analysis</h3>
+                <p>Get confidence scores with predictions</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-box">
+            <h2 class="counter" data-target="10000">0</h2>
+            <p>Loans Processed</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="counter" data-target="90">0%</h2>
+            <p>Accuracy Rate</p>
+        </div>
+        <div class="stat-box">
+            <h2 class="counter" data-target="5000">0</h2>
+            <p>Happy Customers</p>
+        </div>
+    </div>
+
+    <!-- How It Works Section -->
+    <div class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Register/Login</h3>
+                <p>Create your free account</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Fill Details</h3>
+                <p>Enter your income, loan amount, etc.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Result</h3>
+                <p>Receive instant eligibility result</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal (Attractive) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <h2>Welcome Back!</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login to Account</button>
+            </form>
+            <p class="modal-footer">Don't have an account? <a href="#" onclick="switchToRegister()">Sign up now</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal (you can also style similarly if desired) -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRegister()">&times;</span>
+            <h2>Create Account</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+            <p class="modal-footer">Already have an account? <a href="#" onclick="switchToLogin()">Sign in</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Credence - Smart Loan Prediction System. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Modal functions (already in script.js, but included here for completeness)
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+        function showRegister() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+        function closeRegister() {
+            document.getElementById('registerModal').classList.remove('active');
+        }
+        function switchToRegister() {
+            closeLogin();
+            showRegister();
+        }
+        function switchToLogin() {
+            closeRegister();
+            showLogin();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        };
+
+        // Login form handler (demo)
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! (Demo)');
+            window.location.href = 'dashboard.html';
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration successful! (Demo)');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
